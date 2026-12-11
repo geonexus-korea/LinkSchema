@@ -1,15 +1,26 @@
-import { definePreview } from '@storybook/react-vite'
-import addonA11y from '@storybook/addon-a11y';
-import addonDocs from '@storybook/addon-docs';
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
 
-export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+import type { Preview } from '@storybook/react-vite';
+import { Theme } from '@astryxdesign/core/theme';
+import { themes, defaultThemeSlug } from '../src/astryx-themes';
+
+const preview: Preview = {
+  decorators: [
+    (Story) => (
+      <Theme theme={themes[defaultThemeSlug]}>
+        <Story />
+      </Theme>
+    ),
+  ],
   parameters: {
     controls: {
       matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+        color: /(background|color)$/i,
+        date: /Date$/i,
       },
     },
   },
-});
+};
+
+export default preview;
